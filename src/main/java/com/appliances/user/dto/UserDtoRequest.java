@@ -1,0 +1,25 @@
+package com.appliances.user.dto;
+
+import com.appliances.user.model.Role;
+import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class UserDtoRequest {
+    private Long id;
+    @NotBlank(message = "Name is mandatory")
+    @Size(min = 2, max = 30, message
+            = "Name must be between 2 and 30 characters")
+    @Pattern(regexp = "^[A-ZА-ЯЄЇҐІ][a-zа-яєґії]+(?: [A-ZА-ЯҐЄЇІ][a-zа-яєґїі]*)?$", message = "Name must have valid characters")
+    private String name;
+    @NotBlank(message = "Email is mandatory")
+    @Email(message = "Must be valid email")
+    private String email;
+    @Size(min = 8, max = 20, message
+            = "Password must be between 8 and 20 characters")
+    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$", message = "Password must have at least 1 uppercase, 1 lowercase letter and 1 digit")
+    private String password;
+    private Role role;
+}
